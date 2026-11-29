@@ -1,564 +1,190 @@
 <!doctype html>
 <html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Charrúa AI: panel público de monitorización del token CHA en Ethereum.">
-    <title>Charrúa AI | Monitor de CHA</title>
-
-    <style>
-        :root {
-            --bg: #08110d;
-            --panel: #102019;
-            --panel2: #14291f;
-            --text: #f2f5ef;
-            --muted: #a9b8ae;
-            --gold: #e4b85b;
-            --green: #57c785;
-            --red: #ff7b7b;
-            --line: #294235;
-        }
-
-        * { box-sizing: border-box; }
-
-        body {
-            margin: 0;
-            font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
-            background: radial-gradient(circle at top, #193426 0, #08110d 48%);
-            color: var(--text);
-        }
-
-        a { color: var(--gold); }
-
-        .wrap {
-            max-width: 1050px;
-            margin: auto;
-            padding: 28px 18px 56px;
-        }
-
-        header { padding: 24px 0 16px; }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
-
-        .mark {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            background: linear-gradient(145deg, var(--gold), #84631f);
-            display: grid;
-            place-items: center;
-            font-size: 28px;
-            box-shadow: 0 10px 30px #0008;
-        }
-
-        h1 {
-            margin: 0;
-            font-size: clamp(28px, 5vw, 46px);
-        }
-
-        .lead {
-            max-width: 760px;
-            color: var(--muted);
-            font-size: 18px;
-        }
-
-        .notice {
-            border: 1px solid #735f2c;
-            background: #211d10;
-            padding: 12px 14px;
-            border-radius: 12px;
-            color: #eadba9;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin: 22px 0;
-        }
-
-        .card {
-            background: linear-gradient(145deg, var(--panel2), var(--panel));
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 18px;
-            min-height: 120px;
-        }
-
-        .label {
-            color: var(--muted);
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: .08em;
-        }
-
-        .value {
-            font-size: clamp(21px, 3vw, 30px);
-            font-weight: 750;
-            margin-top: 8px;
-            overflow-wrap: anywhere;
-        }
-
-        .sub {
-            color: var(--muted);
-            font-size: 13px;
-            margin-top: 5px;
-        }
-
-        .wide {
-            display: grid;
-            grid-template-columns: 1.35fr .65fr;
-            gap: 14px;
-        }
-
-        .analysis h2,
-        .details h2 {
-            margin-top: 0;
-        }
-
-        .signal {
-            padding: 14px;
-            border-left: 4px solid var(--gold);
-            background: #0b1711;
-            border-radius: 10px;
-            margin: 10px 0;
-        }
-
-        .good { border-color: var(--green); }
-
-        .bad { border-color: var(--red); }
-
-        .contract {
-            font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-            overflow-wrap: anywhere;
-            background: #07100c;
-            padding: 11px;
-            border-radius: 10px;
-            border: 1px solid var(--line);
-        }
-
-        .actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 16px 0;
-        }
-
-        .btn {
-            display: inline-block;
-            text-decoration: none;
-            padding: 11px 15px;
-            border-radius: 10px;
-            background: var(--gold);
-            color: #171307;
-            font-weight: 700;
-        }
-
-        .btn.secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--line);
-        }
-
-        footer {
-            margin-top: 28px;
-            color: var(--muted);
-            font-size: 13px;
-        }
-
-        .status {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--gold);
-        }
-
-        @media(max-width: 800px) {
-            .grid { grid-template-columns: repeat(2, 1fr); }
-            .wide { grid-template-columns: 1fr; }
-        }
-
-        @media(max-width: 480px) {
-            .grid { grid-template-columns: 1fr; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Charrúa.sol (CHA), proyecto comunitario uruguayo en Ethereum.">
+<title>Charrúa.sol (CHA) | Proyecto uruguayo</title>
+<style>
+:root{--bg:#08110d;--panel:#102019;--panel2:#14291f;--text:#f2f5ef;--muted:#a9b8ae;--gold:#e4b85b;--green:#57c785;--red:#ff7b7b;--line:#294235}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.6 system-ui,Arial,sans-serif;background:radial-gradient(circle at top,#193426,#08110d 55%);color:var(--text)}
+a{color:var(--gold);overflow-wrap:anywhere}.wrap{max-width:1080px;margin:auto;padding:22px 16px 50px}
+header{padding:20px 0}.brand{display:flex;align-items:center;gap:14px}.mark{width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,var(--gold),#84631f);display:grid;place-items:center;font-size:28px}
+h1{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.2}h2{color:var(--gold);margin-top:0}h3{color:#eadba9}.lead{font-size:18px;color:var(--muted);max-width:800px}
+.notice{border:1px solid #735f2c;background:#211d10;padding:13px;border-radius:12px;color:#eadba9;margin:16px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0;border-block:1px solid var(--line)}nav a{text-decoration:none;padding:6px 10px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:14px}
+section{scroll-margin-top:12px;margin:20px 0}.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.metric{margin:0}.label{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em}.value{font-size:clamp(19px,3vw,28px);font-weight:750;margin-top:6px;overflow-wrap:anywhere}.sub,.small{color:var(--muted);font-size:13px}
+.wide{display:grid;grid-template-columns:1.3fr .7fr;gap:12px}.signal{padding:12px;border-left:4px solid var(--gold);background:#0b1711;border-radius:9px;margin:9px 0}.good{border-color:var(--green)}.bad{border-color:var(--red)}
+.contract{font-family:monospace;overflow-wrap:anywhere;background:#07100c;padding:11px;border:1px solid var(--line);border-radius:9px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.btn{display:inline-block;padding:9px 13px;border-radius:9px;background:var(--gold);color:#171307;text-decoration:none;font-weight:700}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+li{margin:6px 0}footer{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;color:var(--muted);font-size:13px}.status{display:flex;align-items:center;gap:8px}.dot{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:1fr}}@media(max-width:460px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
-
 <body>
-
 <main class="wrap">
+<header>
+<div class="brand"><div class="mark">🌾</div><div><h1>Charrúa.sol</h1><div class="status"><span class="dot"></span><span>CHA · Proyecto uruguayo en Ethereum</span></div></div></div>
+<p class="lead">Identidad uruguaya en la cadena de bloques. Un proyecto digital inspirado en la identidad, la memoria y la comunidad de Uruguay.</p>
+<div class="notice"><strong>Importante:</strong> CHA es un activo digital de riesgo. El proyecto no garantiza ganancias, rentabilidad ni aumentos de precio.</div>
+</header>
+<nav aria-label="Navegación"><a href="#proyecto">Proyecto</a><a href="#token">Token</a><a href="#mercado">Charrúa AI</a><a href="#emision">Emisión</a><a href="#transparencia">Transparencia</a><a href="#riesgos">Riesgos</a><a href="#contacto">Contacto</a></nav>
 
-    <header>
+<section id="proyecto" class="card">
+<h2>1. Descripción del proyecto</h2>
+<p>Charrúa.sol (CHA) es un token creado en la red Ethereum, inspirado en la identidad, la memoria y la comunidad uruguaya.</p>
+<p>El proyecto busca ofrecer un espacio digital de identidad comunitaria, con información pública sobre su contrato y sus características.</p>
+<p><strong>País:</strong> Uruguay 🇺🇾</p>
+</section>
 
-        <div class="brand">
-            <div class="mark">🌾</div>
+<section id="token" class="card">
+<h2>2. Información del token</h2>
+<div class="grid">
+<div class="card metric"><div class="label">Nombre</div><div class="value">Charrúa.sol</div></div>
+<div class="card metric"><div class="label">Símbolo</div><div class="value">CHA</div></div>
+<div class="card metric"><div class="label">Red</div><div class="value">Ethereum</div></div>
+<div class="card metric"><div class="label">Estándar</div><div class="value">ERC-20</div></div>
+</div>
+<p><strong>Suministro inicial informado:</strong> 1.000.018 CHA.</p>
+<p>El suministro inicial informado no debe confundirse con el suministro total actual.</p>
+<h3>Contrato oficial</h3><div class="contract">0x751395a38576CF8AEc59a5DEe84E09581223E933</div>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933">Ver token en Etherscan</a><a class="btn secondary" target="_blank" rel="noopener" href="https://app.uniswap.org/explore/tokens/ethereum/0x751395a38576CF8AEc59a5DEe84E09581223E933">Ver en Uniswap</a></div>
+</section>
 
-            <div>
-                <h1>Charrúa AI</h1>
+<section id="emision" class="card">
+<h2>3. Emisión de tokens</h2>
+<p>El contrato incluye una función de emisión adicional (<strong>mint</strong>) que solo puede utilizar el propietario del contrato.</p>
+<p>El código no establece un límite máximo de suministro. Por lo tanto, el propietario puede emitir tokens adicionales y el suministro total puede aumentar.</p>
+<div class="signal bad">Esta característica implica un riesgo de dilución para quienes poseen CHA.</div>
+</section>
 
-                <div class="status">
-                    <span class="dot" id="dot"></span>
-                    <span id="status">Conectando con datos públicos...</span>
-                </div>
-            </div>
-        </div>
+<section class="card">
+<h2>4. Quema de tokens</h2>
+<p>El contrato incorpora una función de quema (<strong>burn</strong>) que permite a los titulares destruir sus propios tokens. También contempla la quema de tokens autorizados mediante <strong>burnFrom</strong>.</p>
+</section>
 
-        <p class="lead">
-            Panel público de análisis de Charrúa (CHA) en Ethereum.
-            Consulta datos del mercado y genera señales automáticas sin
-            acceder a tu cartera.
-        </p>
+<section class="card">
+<h2>5. Transferencias</h2>
+<p>El contrato utiliza funciones estándar ERC-20. El código proporcionado no incorpora un impuesto especial por transferencia.</p>
+</section>
 
-        <div class="notice">
-            <strong>Importante:</strong>
-            Charrúa AI no promete ganancias, no mueve fondos,
-            no utiliza claves privadas y no ejecuta compras o ventas.
-        </div>
+<section id="transparencia" class="card">
+<h2>6. Transparencia y seguridad</h2>
+<p>El contrato y sus movimientos pueden consultarse públicamente en Etherscan.</p>
+<p>La publicación o verificación del código fuente en un explorador no equivale a una auditoría de seguridad independiente.</p>
+<p>A la fecha de este documento no se afirma que el proyecto cuente con una auditoría independiente.</p>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://etherscan.io/address/0x751395a38576CF8AEc59a5DEe84E09581223E933">Consultar contrato</a><a class="btn secondary" target="_blank" rel="noopener" href="https://github.com/andresmiguelalvez-star/Charrua.sol-Token">Repositorio GitHub</a></div>
+</section>
 
-    </header>
+<section id="contacto" class="card">
+<h2>7. Equipo y contacto</h2>
+<p>El proyecto identifica a Andrés Alvez como fundador y responsable.</p>
+<p>No se anuncian otros integrantes del equipo ni credenciales profesionales que no hayan sido verificadas.</p>
+<p><strong>Correo:</strong> <a href="mailto:charruatoken@gmail.com">charruatoken@gmail.com</a></p>
+<p><strong>Telegram oficial:</strong> <a href="https://t.me/CharruaSol" target="_blank" rel="noopener">https://t.me/CharruaSol</a></p>
+</section>
 
-    <section class="grid">
+<section id="riesgos" class="card">
+<h2>8. Riesgos y advertencias</h2>
+<p>CHA es un activo digital que puede experimentar variaciones de precio y liquidez. Existe riesgo de pérdida parcial o total del dinero utilizado para adquirirlo.</p>
+<p>La posibilidad de emitir tokens adicionales puede afectar el suministro y el valor de los tokens existentes.</p>
+<p>El proyecto no garantiza ganancias, rentabilidad, aumentos de precio ni beneficios económicos.</p>
+<p>Cada persona debe investigar el contrato y comprender sus riesgos antes de realizar cualquier operación.</p>
+</section>
 
-        <article class="card">
-            <div class="label">Precio USD</div>
-            <div class="value" id="price">—</div>
-            <div class="sub" id="pair">Buscando pool...</div>
-        </article>
+<section class="card">
+<h2>9. Enlaces oficiales</h2>
+<ul>
+<li>Sitio web: <a href="https://andresmiguelalvez-star.github.io/Charrua.sol-Token/">https://andresmiguelalvez-star.github.io/Charrua.sol-Token/</a></li>
+<li>Contrato en Etherscan: <a href="https://etherscan.io/address/0x751395a38576CF8AEc59a5DEe84E09581223E933">Consultar contrato</a></li>
+<li>Token en Etherscan: <a href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933">Consultar token</a></li>
+<li>Repositorio GitHub: <a href="https://github.com/andresmiguelalvez-star/Charrua.sol-Token">Charrua.sol-Token</a></li>
+<li>Telegram: <a href="https://t.me/CharruaSol">CharruaSol</a></li>
+</ul>
+<p><strong>Charrúa.sol (CHA) — Proyecto comunitario de identidad uruguaya.</strong></p>
+</section>
 
-        <article class="card">
-            <div class="label">Liquidez</div>
-            <div class="value" id="liquidity">—</div>
-            <div class="sub">Pool con mayor liquidez detectado</div>
-        </article>
+<section id="mercado">
+<h2>Charrúa AI · Monitor de mercado</h2>
+<p class="small">Datos públicos de mercado consultados en DexScreener. No se conecta a carteras ni ejecuta operaciones.</p>
+<div class="grid">
+<div class="card metric"><div class="label">Precio USD</div><div class="value" id="price">—</div><div class="sub" id="priceNote">Esperando datos</div></div>
+<div class="card metric"><div class="label">Liquidez</div><div class="value" id="liquidity">—</div><div class="sub">Pool de mayor liquidez detectado</div></div>
+<div class="card metric"><div class="label">Volumen 24 h</div><div class="value" id="volume">—</div><div class="sub">Actividad aproximada</div></div>
+<div class="card metric"><div class="label">Cambio 24 h</div><div class="value" id="change">—</div><div class="sub" id="trades">Compras/ventas: —</div></div>
+</div>
+<div class="wide">
+<div class="card"><h3>Análisis automático</h3><div id="analysis"><div class="signal">Esperando datos verificables del mercado.</div></div></div>
+<div class="card"><h3>Estado del monitor</h3><div class="status"><span class="dot" id="dot"></span><span id="status">Conectando...</span></div><p class="sub">Actualización: <span id="updated">—</span></p><a class="btn secondary" target="_blank" rel="noopener" href="https://dexscreener.com/search?q=0x751395a38576CF8AEc59a5DEe84E09581223E933">Abrir DexScreener</a></div>
+</div>
+<div class="notice">El precio se muestra como “No representativo” si la liquidez detectada es inferior a US$1.000. Ese umbral es una precaución de visualización, no una garantía de liquidez ni de valor.</div>
+</section>
 
-        <article class="card">
-            <div class="label">Volumen 24 h</div>
-            <div class="value" id="volume">—</div>
-            <div class="sub">Actividad aproximada del pool</div>
-        </article>
-
-        <article class="card">
-            <div class="label">Cambio 24 h</div>
-            <div class="value" id="change">—</div>
-            <div class="sub" id="trades">Compras/ventas: —</div>
-        </article>
-
-    </section>
-
-    <section class="wide">
-
-        <article class="card analysis">
-
-            <h2>Análisis automático</h2>
-
-            <div id="analysis">
-                <div class="signal">
-                    Esperando datos verificables del mercado.
-                </div>
-            </div>
-
-            <p class="sub">
-                Análisis automático basado en datos públicos.
-                No constituye asesoramiento financiero ni una predicción del precio.
-            </p>
-
-        </article>
-
-        <aside class="card details">
-
-            <h2>Token Charrúa</h2>
-
-            <div class="label">Contrato oficial</div>
-
-            <div class="contract">
-                0x751395a38576CF8AEc59a5DEe84E09581223E933
-            </div>
-
-            <div class="actions">
-
-                <a
-                    class="btn"
-                    href="https://app.uniswap.org/explore/tokens/ethereum/0x751395a38576CF8AEc59a5DEe84E09581223E933"
-                    target="_blank"
-                    rel="noopener">
-                    Ver en Uniswap
-                </a>
-
-                <a
-                    class="btn secondary"
-                    href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933"
-                    target="_blank"
-                    rel="noopener">
-                    Ver en Etherscan
-                </a>
-
-            </div>
-
-            <div class="sub">
-                Última actualización:
-                <span id="updated">—</span>
-            </div>
-
-        </aside>
-
-    </section>
-
-    <footer>
-        Charrúa AI utiliza únicamente información pública.
-        Ningún sistema puede garantizar que un token aumente de valor.
-    </footer>
-
+<footer>
+<p>Charrúa.sol (CHA) · Uruguay 🇺🇾</p>
+<p>Charrúa AI utiliza información pública. Ningún sistema puede garantizar que un token aumente de valor.</p>
+</footer>
 </main>
 
 <script>
-
-const CONTRACT =
-    "0x751395a38576CF8AEc59a5DEe84E09581223E933";
-
-const API =
-    `https://api.dexscreener.com/token-pairs/v1/ethereum/${CONTRACT}`;
-
-const $ = id => document.getElementById(id);
-
-const money = n =>
-    Number.isFinite(n)
-        ? new Intl.NumberFormat("es-UY", {
-            style: "currency",
-            currency: "USD",
-            maximumFractionDigits: n < 1 ? 10 : 2
-        }).format(n)
-        : "—";
-
-const compact = n =>
-    Number.isFinite(n)
-        ? new Intl.NumberFormat("es-UY", {
-            style: "currency",
-            currency: "USD",
-            notation: "compact",
-            maximumFractionDigits: 2
-        }).format(n)
-        : "—";
-
-
-function insight(pair) {
-
-    const liq = Number(pair.liquidity?.usd || 0);
-    const vol = Number(pair.volume?.h24 || 0);
-    const ch = Number(pair.priceChange?.h24 || 0);
-
-    const buys = Number(pair.txns?.h24?.buys || 0);
-    const sells = Number(pair.txns?.h24?.sells || 0);
-
-    const items = [];
-
-    if (liq === 0) {
-
-        items.push([
-            "bad",
-            "No se detecta liquidez en el pool seleccionado."
-        ]);
-
-    } else if (liq < 1000) {
-
-        items.push([
-            "bad",
-            "La liquidez detectada es baja. Conviene tener precaución con el deslizamiento."
-        ]);
-
-    } else {
-
-        items.push([
-            "good",
-            "Existe liquidez detectable en el mercado."
-        ]);
-    }
-
-
-    if (vol === 0) {
-
-        items.push([
-            "",
-            "No se detecta volumen durante las últimas 24 horas."
-        ]);
-
-    } else {
-
-        items.push([
-            "good",
-            `Actividad detectada. Compras: ${buys}; ventas: ${sells}.`
-        ]);
-    }
-
-
-    if (Math.abs(ch) >= 20) {
-
-        items.push([
-            "bad",
-            "Se detecta una variación elevada del precio en 24 horas."
-        ]);
-
-    } else {
-
-        items.push([
-            "",
-            "La variación de 24 horas no supera el umbral de alerta configurado."
-        ]);
-    }
-
-
-    return items
-        .map(
-            ([c, t]) =>
-                `<div class="signal ${c}">${t}</div>`
-        )
-        .join("");
+"use strict";
+const CONTRACT="0x751395a38576CF8AEc59a5DEe84E09581223E933";
+const API="https://api.dexscreener.com/token-pairs/v1/ethereum/"+CONTRACT;
+const MIN_LIQUIDITY=1000;
+const el=id=>document.getElementById(id);
+const num=v=>{if(v===null||v===undefined||v==="")return null;const n=Number(v);return Number.isFinite(n)?n:null};
+const usd=n=>n===null?"—":new Intl.NumberFormat("es-UY",{style:"currency",currency:"USD",maximumFractionDigits:n<1?10:2}).format(n);
+const compact=n=>n===null?"—":new Intl.NumberFormat("es-UY",{style:"currency",currency:"USD",notation:"compact",maximumFractionDigits:2}).format(n);
+function signal(type,message){const d=document.createElement("div");d.className="signal "+type;d.textContent=message;el("analysis").appendChild(d)}
+async function loadMarket(){
+ el("status").textContent="Consultando mercado...";
+ el("dot").style.background="var(--gold)";
+ try{
+  const response=await fetch(API,{cache:"no-store",headers:{Accept:"application/json"}});
+  if(!response.ok)throw new Error("Error HTTP "+response.status);
+  const pairs=await response.json();
+  if(!Array.isArray(pairs)||!pairs.length)throw new Error("No se encontraron pools indexados para CHA.");
+  const addr=CONTRACT.toLowerCase();
+  const matches=pairs.filter(p=>String(p.baseToken?.address||"").toLowerCase()===addr||String(p.quoteToken?.address||"").toLowerCase()===addr);
+  if(!matches.length)throw new Error("No se encontró un par asociado al contrato oficial.");
+  matches.sort((a,b)=>(Number(b.liquidity?.usd)||0)-(Number(a.liquidity?.usd)||0));
+  const p=matches[0];
+  const isBase=String(p.baseToken?.address||"").toLowerCase()===addr;
+  const liq=num(p.liquidity?.usd),vol=num(p.volume?.h24),change=num(p.priceChange?.h24),price=num(p.priceUsd);
+  el("liquidity").textContent=compact(liq);
+  el("volume").textContent=compact(vol);
+  el("change").textContent=change===null?"—":(change>0?"+":"")+change.toLocaleString("es-UY")+" %";
+  el("change").style.color=change>0?"var(--green)":change<0?"var(--red)":"var(--text)";
+  el("trades").textContent="Compras/ventas: "+(p.txns?.h24?.buys||0)+" / "+(p.txns?.h24?.sells||0);
+  const symbol=(p.baseToken?.symbol||"?")+" / "+(p.quoteToken?.symbol||"?");
+  el("price").textContent=(isBase&&price!==null&&price>0&&liq!==null&&liq>=MIN_LIQUIDITY)?usd(price):"No representativo";
+  el("priceNote").textContent=liq===null||liq<MIN_LIQUIDITY?"Liquidez inferior a US$1.000 o no verificable.":(!isBase?"No se puede verificar el precio en este par.":"Precio de referencia; no garantiza precio de ejecución.");
+  el("analysis").replaceChildren();
+  if(liq===null||liq<=0)signal("bad","No se detecta liquidez verificable.");
+  else if(liq<MIN_LIQUIDITY)signal("bad","Liquidez baja. El precio puede ser muy inestable y no representar un valor de mercado fiable.");
+  else signal("good","Liquidez detectada superior al umbral de referencia de US$1.000.");
+  if(!vol)signal("","No se detecta volumen durante las últimas 24 horas.");
+  else signal("","Actividad de 24 horas detectada. Compras: "+(p.txns?.h24?.buys||0)+"; ventas: "+(p.txns?.h24?.sells||0)+".");
+  if(change!==null&&Math.abs(change)>=20)signal("bad","Se detecta una variación elevada del precio en 24 horas.");
+  else if(change!==null)signal("","Variación de 24 horas inferior al umbral de alerta.");
+  if(!isBase)signal("bad","CHA no aparece como token base del par; el precio no se muestra.");
+  el("status").textContent="Datos públicos actualizados · "+symbol;
+  el("dot").style.background="var(--green)";
+  el("updated").textContent=new Date().toLocaleString("es-UY");
+ }catch(err){
+  console.error(err);
+  el("status").textContent="No se pudieron cargar datos de mercado";
+  el("dot").style.background="var(--red)";
+  el("price").textContent="—";
+  el("priceNote").textContent="Datos no disponibles";
+  el("analysis").replaceChildren();
+  signal("bad",err.message||"Error al consultar el mercado.");
+  el("updated").textContent=new Date().toLocaleString("es-UY");
+ }
 }
-
-
-async function load() {
-
-    try {
-
-        $("status").textContent =
-            "Consultando mercado...";
-
-        const response = await fetch(API, {
-            headers: {
-                Accept: "application/json"
-            }
-        });
-
-
-        if (!response.ok) {
-            throw new Error(
-                `Error de conexión HTTP ${response.status}`
-            );
-        }
-
-
-        const pairs = await response.json();
-
-
-        if (!Array.isArray(pairs) || !pairs.length) {
-            throw new Error(
-                "Todavía no se ha encontrado un pool indexado para CHA"
-            );
-        }
-
-
-        const pair =
-            [...pairs].sort(
-                (a, b) =>
-                    Number(b.liquidity?.usd || 0) -
-                    Number(a.liquidity?.usd || 0)
-            )[0];
-
-
-        const price =
-            Number(pair.priceUsd);
-
-        const liquidity =
-            Number(pair.liquidity?.usd);
-
-        const volume =
-            Number(pair.volume?.h24);
-
-        const change =
-            Number(pair.priceChange?.h24);
-
-
-        $("price").textContent =
-            money(price);
-
-        $("liquidity").textContent =
-            compact(liquidity);
-
-        $("volume").textContent =
-            compact(volume);
-
-
-        $("change").textContent =
-            Number.isFinite(change)
-                ? `${change >= 0 ? "+" : ""}${change.toLocaleString("es-UY")} %`
-                : "—";
-
-
-        $("change").style.color =
-            change > 0
-                ? "var(--green)"
-                : change < 0
-                    ? "var(--red)"
-                    : "var(--text)";
-
-
-        $("pair").textContent =
-            `${pair.baseToken?.symbol || "CHA"} / ` +
-            `${pair.quoteToken?.symbol || "—"} · ` +
-            `${pair.dexId || "DEX"}`;
-
-
-        $("trades").textContent =
-            `Compras/ventas 24 h: ` +
-            `${pair.txns?.h24?.buys || 0} / ` +
-            `${pair.txns?.h24?.sells || 0}`;
-
-
-        $("analysis").innerHTML =
-            insight(pair);
-
-
-        $("updated").textContent =
-            new Date().toLocaleString("es-UY");
-
-
-        $("status").textContent =
-            "Datos públicos actualizados";
-
-
-        $("dot").style.background =
-            "var(--green)";
-
-
-    } catch (error) {
-
-        console.error(error);
-
-        $("status").textContent =
-            "Sin datos de mercado disponibles";
-
-
-        $("dot").style.background =
-            "var(--red)";
-
-
-        $("analysis").innerHTML =
-            `<div class="signal bad">
-                ${error.message}
-            </div>`;
-
-
-        $("updated").textContent =
-            new Date().toLocaleString("es-UY");
-    }
-}
-
-
-load();
-
-/* Actualización cada 60 segundos */
-setInterval(load, 60000);
-
+loadMarket();
+setInterval(loadMarket,60000);
 </script>
-
 </body>
 </html>
