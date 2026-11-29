@@ -1,258 +1,644 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Charrúa.sol (CHA) | Identidad uruguaya en la blockchain</title>
-  <meta name="description" content="Charrúa.sol (CHA) es un token uruguayo inspirado en la identidad, la memoria y la cultura del pueblo Charrúa.">
-  <style>
-    :root {
-      --bg: #0f1419;
-      --card: #1a2332;
-      --text: #e8eef5;
-      --muted: #9fb0c3;
-      --accent: #3b82f6;
-      --border: #2a3544;
-      --warning-bg: #1c1917;
-      --warning-border: #44403c;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10243c">
+<meta name="description" content="Charrúa.sol (CHA), proyecto comunitario uruguayo en Ethereum. Identidad, cultura y blockchain.">
+<title>Charrúa.sol (CHA) | Identidad uruguaya en blockchain</title>
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --navy: #10243c;
+  --blue: #193b59;
+  --gold: #f5d360;
+  --white: #ffffff;
+  --muted: #c3d0dc;
+  --panel: rgba(255,255,255,.08);
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 0 16px 60px;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-    }
+html { scroll-behavior: smooth; }
 
-    header {
-      text-align: center;
-      padding: 48px 0 32px;
-    }
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,var(--navy),var(--blue));
+  color: var(--white);
+  line-height: 1.7;
+}
 
-    header h1 {
-      font-size: 2.1rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: -0.5px;
-    }
+a { color: inherit; }
 
-    header .subtitle {
-      color: var(--muted);
-      font-size: 1.15rem;
-      margin-bottom: 18px;
-    }
+.container {
+  max-width: 1050px;
+  margin: auto;
+  padding: 0 22px;
+}
 
-    .badge {
-      display: inline-block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.85rem;
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,36,60,.96);
+  border-bottom: 1px solid rgba(245,211,96,.25);
+  padding: 15px 0;
+  backdrop-filter: blur(10px);
+}
 
-    section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
+.nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
 
-    h2 {
-      font-size: 1.25rem;
-      margin-bottom: 14px;
-      color: #fff;
-    }
+.logo {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 21px;
+  text-decoration: none;
+}
 
-    p {
-      margin-bottom: 12px;
-    }
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
 
-    .muted {
-      color: var(--muted);
-    }
+.nav-links a {
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--muted);
+}
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 6px;
-    }
+.nav-links a:hover { color: var(--gold); }
 
-    td {
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
+.hero {
+  text-align: center;
+  padding: 85px 15px 75px;
+}
 
-    td:first-child {
-      color: var(--muted);
-      width: 150px;
-      font-size: 0.95rem;
-    }
+.hero-symbol {
+  font-size: 55px;
+  margin-bottom: 12px;
+}
 
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
+.hero h1 {
+  font-size: clamp(38px,7vw,65px);
+  line-height: 1.2;
+  color: white;
+}
 
-    a:hover {
-      text-decoration: underline;
-    }
+.hero h1 span { color: var(--gold); }
 
-    .warning {
-      background: var(--warning-bg);
-      border: 1px solid var(--warning-border);
-      border-radius: 8px;
-      padding: 16px;
-      margin-top: 16px;
-      font-size: 0.95rem;
-      color: #d6d3d1;
-    }
+.hero-subtitle {
+  color: #a9d7df;
+  font-size: 20px;
+  margin: 16px 0;
+}
 
-    ul {
-      padding-left: 20px;
-      margin-top: 8px;
-    }
+.hero p {
+  max-width: 700px;
+  margin: 12px auto;
+  color: var(--muted);
+}
 
-    li {
-      margin-bottom: 7px;
-    }
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
 
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      margin-top: 6px;
-    }
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: bold;
+  text-decoration: none;
+  transition: .2s;
+}
 
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-    }
-  </style>
+.btn:hover { transform: translateY(-3px); }
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+section { padding: 55px 0; }
+
+.section-title {
+  font-size: 29px;
+  color: var(--gold);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-description {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+
+.card p { color: var(--muted); }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.stat {
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.stat strong {
+  display: block;
+  color: var(--gold);
+  font-size: 25px;
+  margin-bottom: 7px;
+}
+
+.stat span { color: var(--muted); }
+
+.token-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.token-field {
+  padding: 14px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.17);
+}
+
+.token-field small {
+  display: block;
+  color: var(--muted);
+}
+
+.token-field strong {
+  color: white;
+  overflow-wrap: anywhere;
+}
+
+.address {
+  background: rgba(0,0,0,.3);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 12px;
+  font-family: monospace;
+  overflow-wrap: anywhere;
+  color: var(--gold);
+}
+
+.copy-btn {
+  margin-top: 12px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  padding: 9px 15px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.roadmap {
+  display: grid;
+  gap: 18px;
+}
+
+.roadmap-item {
+  border-left: 4px solid var(--gold);
+  background: var(--panel);
+  padding: 23px;
+  border-radius: 10px;
+}
+
+.roadmap-date {
+  font-size: 12px;
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.roadmap-item h3 {
+  font-size: 21px;
+  margin: 9px 0;
+}
+
+.roadmap-item ul {
+  padding-left: 22px;
+  color: var(--muted);
+}
+
+.status {
+  display: inline-block;
+  margin-top: 13px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11px;
+}
+
+.official-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.warning {
+  border-left: 4px solid #e5ad53;
+}
+
+.warning h3 { color: #ffd27c; }
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  border-top: 1px solid rgba(255,255,255,.15);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong { color: var(--gold); }
+
+@media(max-width:650px) {
+  .nav-inner {
+    flex-direction: column;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .token-info {
+    grid-template-columns: 1fr;
+  }
+
+  .hero { padding: 60px 10px; }
+  section { padding: 40px 0; }
+}
+</style>
 </head>
+
 <body>
+
+<nav>
+  <div class="container nav-inner">
+    <a href="#inicio" class="logo">🌾 CHARRÚA.SOL</a>
+    <div class="nav-links">
+      <a href="#proyecto">Proyecto</a>
+      <a href="#token">Token</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#transparencia">Transparencia</a>
+      <a href="#enlaces">Enlaces</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
   <div class="container">
+    <div class="hero-symbol">🇺🇾</div>
+    <h1>Charrúa<span>.sol</span></h1>
+    <div class="hero-subtitle">Identidad uruguaya en la blockchain</div>
 
-    <header>
-      <h1>Charrúa.sol</h1>
-      <p class="subtitle">Identidad uruguaya en la cadena de bloques</p>
-      <div class="badge">CHA · Proyecto uruguayo en Ethereum</div>
-    </header>
+    <p>
+      CHA · Proyecto comunitario nacido en Uruguay,
+      inspirado en la identidad, la memoria y el espíritu
+      del pueblo originario Charrúa.
+    </p>
 
-    <!-- Qué es -->
-    <section>
-      <h2>¿Qué es Charrúa.sol?</h2>
-      <p>Charrúa.sol (CHA) es un token nacido en Uruguay, inspirado en la identidad, la memoria y el espíritu del pueblo originario Charrúa.</p>
-      <p>No es una promesa de ganancias. Es un símbolo de pertenencia. Un espacio digital donde la cultura uruguaya se encuentra con la tecnología blockchain.</p>
-      <p class="muted"><strong>País de origen:</strong> Uruguay 🇺🇾</p>
-    </section>
+    <p>
+      Cultura, pertenencia y tecnología blockchain
+      en un proyecto con identidad propia.
+    </p>
 
-    <!-- Información del token -->
-    <section>
-      <h2>Información del token</h2>
-      <table>
-        <tr>
-          <td>Nombre</td>
-          <td>Charrúa.sol</td>
-        </tr>
-        <tr>
-          <td>Símbolo</td>
-          <td>CHA</td>
-        </tr>
-        <tr>
-          <td>Red</td>
-          <td>Ethereum</td>
-        </tr>
-        <tr>
-          <td>Estándar</td>
-          <td>ERC-20</td>
-        </tr>
-        <tr>
-          <td>Suministro inicial</td>
-          <td>1.000.018 CHA</td>
-        </tr>
-        <tr>
-          <td>Contrato</td>
-          <td>
-            <a href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933" target="_blank" rel="noopener">
-              0x751395a38576CF8AEc59a5DEe84E09581223E933
-            </a>
-          </td>
-        </tr>
-      </table>
-    </section>
+    <div class="hero-buttons">
+      <a class="btn" href="#proyecto">Conocer el proyecto</a>
+      <a class="btn btn-outline" href="#roadmap">Ver Roadmap</a>
+    </div>
+  </div>
+</header>
 
-    <!-- Tokenomics -->
-    <section>
-      <h2>Tokenomics y suministro</h2>
-      <p>El contrato de Charrúa.sol incluye una función de emisión adicional (<strong>mint</strong>) controlada por el propietario. Esto significa que el suministro total puede aumentar.</p>
-      <p>Esta característica implica un <strong>riesgo de dilución</strong> para quienes poseen CHA.</p>
-      
-      <div class="warning">
-        <strong>Política de transparencia:</strong><br>
-        Cualquier emisión futura de tokens será comunicada públicamente. El objetivo de posibles emisiones será exclusivamente para liquidez, desarrollo del proyecto o incentivos de comunidad.
+<main class="container">
+
+<section id="proyecto">
+  <h2 class="section-title">¿Qué es Charrúa.sol?</h2>
+  <p class="section-description">
+    Un proyecto uruguayo que conecta identidad cultural
+    y tecnología descentralizada.
+  </p>
+
+  <div class="card">
+    <h3>Nuestra identidad</h3>
+    <p>
+      Charrúa.sol (CHA) es un token nacido en Uruguay,
+      inspirado en la identidad, la memoria y el espíritu
+      del pueblo originario Charrúa.
+    </p>
+    <br>
+    <p>
+      No es una promesa de ganancias. Es un símbolo de
+      pertenencia. Un espacio digital donde la cultura
+      uruguaya se encuentra con la tecnología blockchain.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card stat">
+      <strong>🇺🇾 Uruguay</strong>
+      <span>País de origen</span>
+    </div>
+    <div class="card stat">
+      <strong>CHA</strong>
+      <span>Símbolo del token</span>
+    </div>
+    <div class="card stat">
+      <strong>Ethereum</strong>
+      <span>Red blockchain</span>
+    </div>
+  </div>
+</section>
+
+<section id="token">
+  <h2 class="section-title">Información del token</h2>
+  <p class="section-description">
+    Datos de identificación de Charrúa.sol.
+  </p>
+
+  <div class="card">
+    <div class="token-info">
+      <div class="token-field">
+        <small>Nombre</small>
+        <strong>Charrúa.sol</strong>
       </div>
-    </section>
+      <div class="token-field">
+        <small>Símbolo</small>
+        <strong>CHA</strong>
+      </div>
+      <div class="token-field">
+        <small>Red</small>
+        <strong>Ethereum</strong>
+      </div>
+      <div class="token-field">
+        <small>Estándar</small>
+        <strong>ERC-20</strong>
+      </div>
+      <div class="token-field">
+        <small>Suministro inicial</small>
+        <strong>1.000.018 CHA</strong>
+      </div>
+      <div class="token-field">
+        <small>País de origen</small>
+        <strong>Uruguay 🇺🇾</strong>
+      </div>
+    </div>
 
-    <!-- Transparencia -->
-    <section>
-      <h2>Transparencia</h2>
+    <p style="margin-top:22px;color:var(--muted)">
+      Dirección del contrato inteligente:
+    </p>
+
+    <div class="address" id="contract">
+      0x751395a38576CF8AEc59a5DEe84E09581223E933
+    </div>
+
+    <button class="copy-btn" onclick="copyContract()">
+      Copiar dirección del contrato
+    </button>
+
+    <p id="copy-message" style="color:var(--gold);margin-top:8px"></p>
+
+    <p style="margin-top:18px;color:var(--muted)">
+      El suministro indicado corresponde al suministro
+      inicial informado del proyecto. Consultá Etherscan
+      para comprobar el suministro actual.
+    </p>
+  </div>
+</section>
+
+<section id="roadmap">
+  <h2 class="section-title">Roadmap 2026-2027</h2>
+  <p class="section-description">
+    Nuestra hoja de ruta presenta los objetivos previstos
+    para el desarrollo y crecimiento del proyecto.
+  </p>
+
+  <div class="roadmap">
+
+    <article class="roadmap-item">
+      <span class="roadmap-date">ETAPA 1 · CUARTO TRIMESTRE 2026</span>
+      <h3>Fundación y transparencia</h3>
       <ul>
-        <li>El código del contrato está verificado en Etherscan.</li>
-        <li>Todas las transacciones son públicas y auditables.</li>
-        <li>No existe una auditoría de seguridad independiente al momento de esta publicación.</li>
+        <li>Consolidación de la página oficial.</li>
+        <li>Documentación y presentación del proyecto.</li>
+        <li>Información pública del contrato.</li>
+        <li>Documentación de tokenomics y riesgos.</li>
+        <li>Mejora del repositorio GitHub.</li>
       </ul>
-    </section>
+      <span class="status">OBJETIVO</span>
+    </article>
 
-    <!-- Riesgos -->
-    <section>
-      <h2>Riesgos</h2>
-      <p>CHA es un activo digital de alto riesgo. Puede experimentar fuertes variaciones de precio y liquidez. Existe la posibilidad de pérdida parcial o total del capital utilizado.</p>
-      <p>El proyecto <strong>no garantiza</strong> ganancias, rentabilidad ni aumento de precio.</p>
-      <p class="muted">Investigá el contrato y comprendé los riesgos antes de interactuar con el token.</p>
-    </section>
+    <article class="roadmap-item">
+      <span class="roadmap-date">ETAPA 2 · PRIMER TRIMESTRE 2027</span>
+      <h3>Comunidad Charrúa</h3>
+      <ul>
+        <li>Fortalecer la comunidad CHA.</li>
+        <li>Mejorar la comunicación en Telegram.</li>
+        <li>Difundir la identidad uruguaya.</li>
+        <li>Incorporar colaboradores y participantes.</li>
+      </ul>
+      <span class="status">OBJETIVO</span>
+    </article>
 
-    <!-- Enlaces -->
-    <section>
-      <h2>Enlaces oficiales</h2>
-      <div class="links">
-        <a href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933" target="_blank" rel="noopener">Contrato en Etherscan</a>
-        <a href="https://app.uniswap.org/explore/tokens/ethereum/0x751395a38576CF8AEc59a5DEe84E09581223E933" target="_blank" rel="noopener">Comprar en Uniswap</a>
-        <a href="https://t.me/CharruaSol" target="_blank" rel="noopener">Telegram oficial</a>
-        <a href="https://github.com/andresmiguelalvez-star/Charrua.sol-Token" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </section>
+    <article class="roadmap-item">
+      <span class="roadmap-date">ETAPA 3 · SEGUNDO TRIMESTRE 2027</span>
+      <h3>Desarrollo del ecosistema</h3>
+      <ul>
+        <li>Investigar nuevas utilidades para CHA.</li>
+        <li>Evaluar integraciones blockchain.</li>
+        <li>Estudiar posibles colaboraciones.</li>
+        <li>Analizar propuestas comunitarias.</li>
+      </ul>
+      <span class="status">OBJETIVO</span>
+    </article>
 
-    <!-- Equipo -->
-    <section>
-      <h2>Equipo</h2>
-      <p><strong>Fundador:</strong> Andrés Alvez</p>
-      <p><strong>Contacto:</strong> <a href="mailto:charruatoken@gmail.com">charruatoken@gmail.com</a></p>
-    </section>
+    <article class="roadmap-item">
+      <span class="roadmap-date">ETAPA 4 · TERCER TRIMESTRE 2027</span>
+      <h3>Visibilidad y expansión</h3>
+      <ul>
+        <li>Mejorar la presencia digital.</li>
+        <li>Evaluar plataformas de seguimiento.</li>
+        <li>Buscar oportunidades de difusión.</li>
+        <li>Evaluar posibles listados e integraciones.</li>
+      </ul>
+      <span class="status">OBJETIVO</span>
+    </article>
 
-    <footer>
-      Charrúa.sol (CHA) — Proyecto comunitario de identidad uruguaya.<br>
-      Este sitio es informativo. No constituye consejo financiero.
-    </footer>
+    <article class="roadmap-item">
+      <span class="roadmap-date">ETAPA 5 · CUARTO TRIMESTRE 2027</span>
+      <h3>Consolidación y futuro</h3>
+      <ul>
+        <li>Evaluar los avances del proyecto.</li>
+        <li>Publicar un informe de transparencia.</li>
+        <li>Definir nuevos objetivos.</li>
+        <li>Promover un crecimiento sostenible.</li>
+      </ul>
+      <span class="status">OBJETIVO</span>
+    </article>
 
   </div>
+</section>
+
+<section id="transparencia">
+  <h2 class="section-title">Transparencia y seguridad</h2>
+  <p class="section-description">
+    La información clara es parte fundamental
+    de la confianza en un proyecto blockchain.
+  </p>
+
+  <div class="card">
+    <h3>Información pública</h3>
+    <ul>
+      <li>El código del contrato está verificado en Etherscan.</li>
+      <li>Las transacciones son públicas y auditables.</li>
+      <li>La dirección del contrato está publicada.</li>
+      <li>El proyecto informa sobre las características del token.</li>
+    </ul>
+  </div>
+
+  <div class="card warning">
+    <h3>Tokenomics y emisión adicional</h3>
+    <p>
+      El contrato de Charrúa.sol incluye una función
+      de emisión adicional (mint) controlada por el
+      propietario. Esto significa que el suministro
+      total puede aumentar.
+    </p>
+    <br>
+    <p>
+      Esta característica implica un riesgo de dilución
+      para quienes poseen CHA.
+    </p>
+    <br>
+    <p>
+      La política de transparencia del proyecto contempla
+      comunicar públicamente cualquier emisión futura.
+    </p>
+  </div>
+
+  <div class="card warning">
+    <h3>Riesgos del proyecto</h3>
+    <p>
+      CHA es un activo digital de alto riesgo.
+      Puede experimentar fuertes variaciones de precio
+      y liquidez. Existe la posibilidad de pérdida
+      parcial o total del capital utilizado.
+    </p>
+    <br>
+    <p>
+      No existe una auditoría de seguridad independiente
+      al momento de esta publicación.
+    </p>
+    <br>
+    <p>
+      El proyecto no garantiza ganancias, rentabilidad
+      ni aumento de precio.
+    </p>
+  </div>
+</section>
+
+<section id="enlaces">
+  <h2 class="section-title">Enlaces oficiales</h2>
+  <p class="section-description">
+    Consultá los canales y la información pública
+    de Charrúa.sol.
+  </p>
+
+  <div class="official-links">
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://etherscan.io/token/0x751395a38576CF8AEc59a5DEe84E09581223E933">
+       Etherscan
+    </a>
+
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://app.uniswap.org/#/swap?inputCurrency=ETH&outputCurrency=0x751395a38576CF8AEc59a5DEe84E09581223E933">
+       Uniswap
+    </a>
+
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://t.me/CharruaSol">
+       Telegram
+    </a>
+
+    <a class="btn" target="_blank" rel="noopener"
+       href="https://github.com/andresmiguelalvez-star/Charrua.sol-Token">
+       GitHub
+    </a>
+
+    <a class="btn btn-outline"
+       href="mailto:charruatoken@gmail.com">
+       Contacto
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>🌾 Charrúa.sol (CHA)</strong></p>
+  <p>Proyecto comunitario de identidad uruguaya.</p>
+  <p>Fundador: Andrés Alvez</p>
+  <p>Contacto: charruatoken@gmail.com</p>
+  <p style="margin-top:12px">
+    © 2026 Charrúa.sol · Nacido en Uruguay 🇺🇾
+  </p>
+  <p>
+    Este sitio es informativo y no constituye
+    asesoramiento financiero.
+  </p>
+</footer>
+
+<script>
+function copyContract() {
+  const address = document.getElementById("contract").innerText.trim();
+  const message = document.getElementById("copy-message");
+
+  navigator.clipboard.writeText(address).then(() => {
+    message.textContent = "Dirección copiada correctamente.";
+  }).catch(() => {
+    message.textContent = "No se pudo copiar. Seleccioná la dirección manualmente.";
+  });
+}
+</script>
+
 </body>
 </html>
